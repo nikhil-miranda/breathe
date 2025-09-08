@@ -1,0 +1,53 @@
+{
+  "name": "breathe-app",
+  "version": "1.0.0",
+  "description": "A web app with exercises to help reduce anxiety, panic attacks and improve mood",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "npm run dev",
+    "clean": "rm -rf dist",
+    "deploy": "npm run build && echo '🚀 Build complete! Upload the dist/ folder to your hosting service.'",
+    "serve": "python3 -m http.server 8000",
+    "build:legacy": "npm run clean && npm run copy-files && npm run optimize",
+    "copy-files": "mkdir -p dist && cp index.html dist/ && cp styles.css dist/ && cp script.js dist/ && cp manifest.json dist/ && cp sw.js dist/ && cp README.md dist/",
+    "optimize": "npm run minify-css && npm run minify-js && npm run optimize-html",
+    "minify-css": "npx cleancss-cli -o dist/styles.css dist/styles.css",
+    "minify-js": "npx terser dist/script.js -o dist/script.js --compress --mangle",
+    "optimize-html": "npx html-minifier-terser --input-dir dist --output-dir dist --file-ext html --remove-comments --collapse-whitespace --minify-css --minify-js",
+    "lint": "echo 'No linting configured yet'",
+    "test": "echo 'No tests configured yet'"
+  },
+  "keywords": [
+    "anxiety",
+    "breathing",
+    "meditation",
+    "wellness",
+    "mental-health",
+    "pwa",
+    "mood-tracking"
+  ],
+  "author": "Nikhil Miranda",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "clean-css-cli": "^5.6.2",
+    "html-minifier-terser": "^7.2.0",
+    "live-server": "^1.2.2",
+    "terser": "^5.24.0",
+    "vite": "^7.1.5",
+    "vite-plugin-pwa": "^1.0.3",
+    "workbox-window": "^7.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nikhilmiranda/breathe-app.git"
+  },
+  "homepage": "https://breathe-app.pages.dev",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
