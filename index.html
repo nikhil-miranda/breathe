@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe - Anxiety Relief & Mood Improvement</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+    </button>
+    
+    <!-- Footer Credit -->
+    <div class="footer-credit">
+        Created by Nikhil Miranda
+    </div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">Breathe</h1>
+                <p class="app-subtitle">Find your calm, one breath at a time</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <button class="nav-btn active" data-section="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </button>
+            <button class="nav-btn" data-section="breathing">
+                <span class="nav-icon">🫁</span>
+                <span class="nav-text">Breathe</span>
+            </button>
+            <button class="nav-btn" data-section="grounding">
+                <span class="nav-icon">🧘</span>
+                <span class="nav-text">Grounding</span>
+            </button>
+            <button class="nav-btn" data-section="relaxation">
+                <span class="nav-icon">💆</span>
+                <span class="nav-text">Relax</span>
+            </button>
+            <button class="nav-btn" data-section="mood">
+                <span class="nav-icon">😊</span>
+                <span class="nav-text">Mood</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="welcome-container">
+                    <h2>Welcome to Your Safe Space</h2>
+                    <p>Choose an exercise below to help manage anxiety, reduce stress, and improve your mood.</p>
+                    
+                    <div class="exercise-grid">
+                        <div class="exercise-card" data-exercise="breathing">
+                            <div class="exercise-icon">🫁</div>
+                            <h3>Breathing Exercise</h3>
+                            <p>Guided breathing patterns to calm your nervous system</p>
+                            <div class="exercise-duration">3-10 minutes</div>
+                        </div>
+                        
+                        <div class="exercise-card" data-exercise="grounding">
+                            <div class="exercise-icon">🧘</div>
+                            <h3>5-4-3-2-1 Grounding</h3>
+                            <p>Quick technique to anchor yourself in the present moment</p>
+                            <div class="exercise-duration">2-5 minutes</div>
+                        </div>
+                        
+                        <div class="exercise-card" data-exercise="relaxation">
+                            <div class="exercise-icon">💆</div>
+                            <h3>Progressive Relaxation</h3>
+                            <p>Release tension from your body systematically</p>
+                            <div class="exercise-duration">10-20 minutes</div>
+                        </div>
+                        
+                        <div class="exercise-card emergency" data-exercise="panic">
+                            <div class="exercise-icon">🚨</div>
+                            <h3>Panic Attack Help</h3>
+                            <p>Immediate relief techniques for acute anxiety</p>
+                            <div class="exercise-duration">Immediate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breathing Exercise Section -->
+            <section id="breathing" class="section">
+                <div class="breathing-container">
+                    <h2>Breathing Exercise</h2>
+                    <p class="instruction-text">Follow the circle as it expands and contracts</p>
+                    
+                    <div class="breathing-controls">
+                        <select id="breathing-pattern" class="pattern-select">
+                            <option value="4-4-4-4">Box Breathing (4-4-4-4)</option>
+                            <option value="4-7-8">Relaxing Breath (4-7-8)</option>
+                            <option value="6-6">Simple Breathing (6-6)</option>
+                        </select>
+                        <input type="range" id="duration-slider" min="1" max="10" value="5" class="duration-slider">
+                        <span id="duration-display">5 minutes</span>
+                    </div>
+                    
+                    <div class="breathing-circle-container">
+                        <div class="breathing-circle">
+                            <div class="breathing-inner-circle">
+                                <span class="breathing-text">Breathe</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="breathing-instructions">
+                        <div class="instruction-phase">Click the circle to begin</div>
+                        <div class="timer-display">0:00</div>
+                    </div>
+                    
+                    <div class="breathing-button-container">
+                        <button id="breathing-start-btn" class="primary-btn">Start</button>
+                        <button id="breathing-stop-btn" class="secondary-btn" style="display: none;">Stop</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grounding Exercise Section -->
+            <section id="grounding" class="section">
+                <div class="grounding-container">
+                    <h2>5-4-3-2-1 Grounding Technique</h2>
+                    <p class="instruction-text">This technique helps anchor you in the present moment</p>
+                    
+                    <div class="grounding-step-container">
+                        <div class="grounding-step active" data-step="0">
+                            <h3>Let's begin</h3>
+                            <p>Take a moment to get comfortable and focus on your surroundings</p>
+                            <button class="grounding-next-btn">Start Grounding</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="1">
+                            <h3>5 Things You Can See</h3>
+                            <p>Look around and name 5 things you can see. Take your time.</p>
+                            <div class="grounding-list">
+                                <input type="text" placeholder="1. Something you can see..." class="grounding-input">
+                                <input type="text" placeholder="2. Something you can see..." class="grounding-input">
+                                <input type="text" placeholder="3. Something you can see..." class="grounding-input">
+                                <input type="text" placeholder="4. Something you can see..." class="grounding-input">
+                                <input type="text" placeholder="5. Something you can see..." class="grounding-input">
+                            </div>
+                            <button class="grounding-next-btn">Next: Touch</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="2">
+                            <h3>4 Things You Can Touch</h3>
+                            <p>Feel 4 different textures or objects around you</p>
+                            <div class="grounding-list">
+                                <input type="text" placeholder="1. Something you can touch..." class="grounding-input">
+                                <input type="text" placeholder="2. Something you can touch..." class="grounding-input">
+                                <input type="text" placeholder="3. Something you can touch..." class="grounding-input">
+                                <input type="text" placeholder="4. Something you can touch..." class="grounding-input">
+                            </div>
+                            <button class="grounding-next-btn">Next: Hear</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="3">
+                            <h3>3 Things You Can Hear</h3>
+                            <p>Listen carefully and identify 3 different sounds</p>
+                            <div class="grounding-list">
+                                <input type="text" placeholder="1. Something you can hear..." class="grounding-input">
+                                <input type="text" placeholder="2. Something you can hear..." class="grounding-input">
+                                <input type="text" placeholder="3. Something you can hear..." class="grounding-input">
+                            </div>
+                            <button class="grounding-next-btn">Next: Smell</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="4">
+                            <h3>2 Things You Can Smell</h3>
+                            <p>Notice 2 different scents around you</p>
+                            <div class="grounding-list">
+                                <input type="text" placeholder="1. Something you can smell..." class="grounding-input">
+                                <input type="text" placeholder="2. Something you can smell..." class="grounding-input">
+                            </div>
+                            <button class="grounding-next-btn">Next: Taste</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="5">
+                            <h3>1 Thing You Can Taste</h3>
+                            <p>Focus on any taste in your mouth</p>
+                            <div class="grounding-list">
+                                <input type="text" placeholder="Something you can taste..." class="grounding-input">
+                            </div>
+                            <button class="grounding-next-btn">Complete</button>
+                        </div>
+                        
+                        <div class="grounding-step" data-step="6">
+                            <h3>Well Done!</h3>
+                            <p>You've successfully completed the grounding exercise. How are you feeling now?</p>
+                            <div class="completion-feedback">
+                                <button class="mood-btn" data-mood="better">Much Better</button>
+                                <button class="mood-btn" data-mood="little">A Little Better</button>
+                                <button class="mood-btn" data-mood="same">About the Same</button>
+                            </div>
+                            <button class="grounding-next-btn restart">Start Over</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progressive Relaxation Section -->
+            <section id="relaxation" class="section">
+                <div class="relaxation-container">
+                    <h2>Progressive Muscle Relaxation</h2>
+                    <p class="instruction-text">Systematically tense and release each muscle group</p>
+                    
+                    <div class="relaxation-body-diagram">
+                        <div class="body-part" data-part="head">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Head & Face</span>
+                        </div>
+                        <div class="body-part" data-part="neck">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Neck & Shoulders</span>
+                        </div>
+                        <div class="body-part" data-part="arms">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Arms & Hands</span>
+                        </div>
+                        <div class="body-part" data-part="chest">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Chest & Back</span>
+                        </div>
+                        <div class="body-part" data-part="abdomen">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Abdomen</span>
+                        </div>
+                        <div class="body-part" data-part="legs">
+                            <div class="body-part-indicator"></div>
+                            <span class="body-part-label">Legs & Feet</span>
+                        </div>
+                    </div>
+                    
+                    <div class="relaxation-instructions">
+                        <h3 id="relaxation-title">Ready to Begin</h3>
+                        <p id="relaxation-instruction">Get comfortable in your chair or lying down. We'll guide you through each muscle group.</p>
+                        <div class="relaxation-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <span class="progress-text">0 of 6 complete</span>
+                        </div>
+                    </div>
+                    
+                    <div class="relaxation-controls">
+                        <button id="relaxation-start-btn" class="primary-btn">Start Relaxation</button>
+                        <button id="relaxation-next-btn" class="secondary-btn" style="display: none;">Next (5s)</button>
+                        <button id="relaxation-stop-btn" class="secondary-btn" style="display: none;">Stop</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Tracker Section -->
+            <section id="mood" class="section">
+                <div class="mood-container">
+                    <h2>Mood Tracker</h2>
+                    <p class="instruction-text">How are you feeling right now?</p>
+                    
+                    <div class="mood-selection">
+                        <div class="mood-option" data-mood="1">
+                            <div class="mood-emoji">😰</div>
+                            <span class="mood-label">Very Anxious</span>
+                        </div>
+                        <div class="mood-option" data-mood="2">
+                            <div class="mood-emoji">😟</div>
+                            <span class="mood-label">Anxious</span>
+                        </div>
+                        <div class="mood-option" data-mood="3">
+                            <div class="mood-emoji">😐</div>
+                            <span class="mood-label">Neutral</span>
+                        </div>
+                        <div class="mood-option" data-mood="4">
+                            <div class="mood-emoji">🙂</div>
+                            <span class="mood-label">Good</span>
+                        </div>
+                        <div class="mood-option" data-mood="5">
+                            <div class="mood-emoji">😊</div>
+                            <span class="mood-label">Great</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mood-input-section">
+                        <label for="mood-notes">Optional: What's on your mind?</label>
+                        <textarea id="mood-notes" placeholder="Share your thoughts or what might be affecting your mood..."></textarea>
+                        <button id="save-mood-btn" class="primary-btn">Save Mood Entry</button>
+                    </div>
+                    
+                    <div class="mood-history">
+                        <h3>Your Mood History</h3>
+                        <div class="mood-chart-container">
+                            <canvas id="mood-chart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="mood-entries" id="mood-entries">
+                            <!-- Mood entries will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panic Attack Help Modal -->
+            <div id="panic-modal" class="modal">
+                <div class="modal-content panic-help">
+                    <div class="modal-header">
+                        <h2>🚨 Panic Attack Relief</h2>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="panic-step active" data-panic-step="0">
+                            <h3>You're Safe</h3>
+                            <p>This feeling will pass. You are not in danger. Let's work through this together.</p>
+                            <button class="panic-next-btn">Help Me Now</button>
+                        </div>
+                        
+                        <div class="panic-step" data-panic-step="1">
+                            <h3>Focus on Your Breathing</h3>
+                            <div class="panic-breathing-circle">
+                                <div class="panic-circle-inner">
+                                    <span class="panic-breath-text">Breathe</span>
+                                </div>
+                            </div>
+                            <p>Follow the circle. Breathe in as it expands, out as it contracts.</p>
+                            <button class="panic-next-btn">I'm Breathing</button>
+                        </div>
+                        
+                        <div class="panic-step" data-panic-step="2">
+                            <h3>Ground Yourself</h3>
+                            <p>Name 3 things you can see right now:</p>
+                            <div class="panic-grounding">
+                                <input type="text" placeholder="1. I can see..." class="panic-input">
+                                <input type="text" placeholder="2. I can see..." class="panic-input">
+                                <input type="text" placeholder="3. I can see..." class="panic-input">
+                            </div>
+                            <button class="panic-next-btn">Continue</button>
+                        </div>
+                        
+                        <div class="panic-step" data-panic-step="3">
+                            <h3>You're Doing Great</h3>
+                            <p>The worst part is over. Keep breathing slowly and deeply.</p>
+                            <div class="panic-affirmations">
+                                <div class="affirmation">I am safe</div>
+                                <div class="affirmation">This will pass</div>
+                                <div class="affirmation">I am in control</div>
+                            </div>
+                            <button class="panic-next-btn">I Feel Better</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
